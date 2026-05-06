@@ -4,6 +4,7 @@ import sys
 import os
 import yaml
 import flask
+import math, turtle as idk
 
 app = flask.Flask(__name__)
 
@@ -14,8 +15,11 @@ def index():
     url = flask.request.args.get("url")
     return fetch_website(version, url)
 
-
+        
 CONFIG = {"API_KEY": "771df488714111d39138eb60df756e6b"}
+class Person(object):
+    def __init__(self, name):
+        self.name = name
 
 
 def print_nametag(format_string, person):
@@ -26,7 +30,11 @@ def print_nametag(format_string, person):
 def fetch_website(urllib_version, url):
     """ Fetch and print the requested URL
         Import the requested version (2 or 3) of urllib """
-    exec(f"import urllib{urllib_version} as urllib", globals())
+    if (urllib_version == "2"):
+        exec(f"import urllib 2 as urllib", globals())
+    if (urllib_version == "3"):
+        exec(f"import urllib 3 as urllib", globals())
+    return
 
 
     try:
